@@ -141,3 +141,10 @@ footer b{color:#fff;font-family:"Black Han Sans",sans-serif;font-weight:400;font
 .glist img{width:36px;height:auto;border:1px solid #0c0909}
 .note{border-left:6px solid var(--gold);background:var(--panel);padding:14px 18px;margin-top:24px}
 .sub-hero .flag img{max-width:360px;image-rendering:auto}
+.btn{font-family:inherit;cursor:pointer}
+.bcform{margin-top:18px;padding:16px 18px;border:2px solid var(--ink);background:var(--bg);max-width:420px}
+.bcform label{display:block;font-weight:700;margin-bottom:10px}
+.bcform .row{display:flex;gap:10px}
+.bcform input{flex:1;min-height:48px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 20px "Noto Sans KR",sans-serif;letter-spacing:.2em}
+.bcform input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bcform .err{margin:8px 0 0;color:var(--redt);font-weight:700;min-height:1.2em}
