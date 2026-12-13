@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hwato모임</title>
+<meta name="claude:search" content="hwato모임을 소개하는 한국어 홈페이지. 모임기와 모임장, 개요, 운영진, 구성 모임(공통회)과 괴뢰모임, 역사를 정리하고 위키 문서, 유튜브 채널, 이메일 연락처로 이어진다. 붉은색과 검은색을 쓴 포스터형 단체 소개 페이지다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE occasion: a group's own front page, proud, bold, tidy
+   IDEA a printed club poster: red field, black rules, the 모임기 hung like a banner
+   PICTURE the 모임기 large on the red hero; a hub diagram of the member groups below
+   COLOUR red #d1001c dominant, black support, white ground, gold #f2b01e (from the flag's eagle) as small accent
+   TYPE Black Han Sans display + Noto Sans KR text
+   LAYOUT laptop: title left, flag right, black fact strip under; phone: title, flag, facts stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0a0a);--ink:light-dark(#141010,#f5efef);--soft:light-dark(#625858,#b8acac);--line:light-dark(#ebe3e3,#2a2121);--panel:light-dark(#f8f3f3,#171111);--red:#d1001c;--redt:light-dark(#b30018,#ff4d5e);--gold:#f2b01e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:14px}
+h2::after{content:"";display:block;width:56px;height:6px;background:var(--red);margin-top:14px}
+h3{font-size:21px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:64ch}
+.soft{color:var(--soft)}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:#0c0909;color:#fff;border-bottom:3px solid var(--red)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding:8px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-family:"Black Han Sans",sans-serif;font-size:21px;color:#fff}
+.logo img{width:30px;height:30px}
+nav a.l{text-decoration:none;font-size:15px;padding:10px 2px;color:#e9dede}
+nav a.l:hover,nav a.l:focus-visible{color:#fff;box-shadow:inset 0 -3px 0 var(--gold);outline:none}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 2px,transparent 2px 16px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(58px,9vw,116px);line-height:.95}
+.en{font-size:17px;font-weight:500;margin:14px 0 22px;color:#ffe2e5}
+.motto{display:inline-flex;align-items:center;gap:12px;background:#0c0909;color:#fff;font-family:"Black Han Sans",sans-serif;font-size:24px;padding:10px 20px 8px}
+.motto i{width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.lead{font-size:18px;max-width:30ch;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid #0c0909;background:#fff;color:#0c0909;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,box-shadow .15s;box-shadow:4px 4px 0 #0c0909}
+.btn.dark{background:#0c0909;color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,.45)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0c0909}
+.btn.dark:hover{box-shadow:6px 6px 0 rgba(255,255,255,.55)}
+.alt .btn.dark{box-shadow:4px 4px 0 var(--red)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.flag{margin:0;animation:rise .7s ease-out both}
+.flag img{width:100%;height:auto;border:5px solid #0c0909;box-shadow:14px 14px 0 rgba(0,0,0,.3)}
+.flag figcaption{display:flex;justify-content:space-between;margin-top:16px;font-weight:700;font-size:14px;color:#ffe2e5}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.strip{background:#0c0909;color:#fff;padding-inline:max(5vw,16px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));margin:0 auto;max-width:1180px}
+.facts div{padding:20px 16px 20px 0;border-right:1px solid #2e2626}
+.facts div+div{padding-left:16px}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:13px;color:#b9abab}
+.facts dd{margin:2px 0 0;font-family:"Black Han Sans",sans-serif;font-size:23px;line-height:1.2}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px)}
+.quote{margin:24px 0;padding:22px 24px;background:var(--red);color:#fff;font-family:"Black Han Sans",sans-serif;font-size:clamp(24px,3vw,30px);line-height:1.2}
+.quote small{display:block;font:500 14px "Noto Sans KR",sans-serif;color:#ffe2e5;margin-top:8px}
+.symcard{border:2px solid var(--ink);background:var(--bg)}
+.sym{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);border-bottom:2px solid var(--ink)}
+.sym figure{margin:0;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--panel)}
+.sym figure+figure{border-left:2px solid var(--ink)}
+.sym img{max-height:130px;width:auto;height:auto}
+.sym figcaption{font-size:14px;font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{width:8.5em;font-weight:700;color:var(--redt);white-space:nowrap}
+.people{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.people li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);padding:16px;transition:border-color .15s}
+.people li:hover{border-color:var(--red)}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:"Black Han Sans",sans-serif;font-size:24px}
+.people li.top .av{background:var(--red);color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.people strong{font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:900;padding:0 7px;line-height:20px;background:var(--red);color:#fff}
+.tag.l{background:var(--ink);color:var(--bg)}
+.people small{display:block;color:var(--soft);font-size:14px}
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.info3>div{border-top:4px solid var(--ink);padding-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);background:var(--panel);padding:3px 11px;font-size:15px;line-height:1.5}
+.chips span.hl{background:var(--red);border-color:var(--red);color:#fff}
+.regtab{border:2px solid var(--ink)}
+.regtab th{color:var(--bg);background:var(--ink);white-space:nowrap}
+.regtab td,.regtab th{padding:12px 16px}
+.regtab th.c,.regtab td.c{width:auto}
+.regtab tr.sub td:first-child{padding-left:40px;position:relative;color:var(--soft)}
+.regtab tr.sub td:first-child::before{content:"";position:absolute;left:20px;top:0;bottom:50%;width:12px;border-left:2px solid var(--red);border-bottom:2px solid var(--red)}
+.regtab .hl{display:inline-block;background:var(--red);color:#fff;padding:0 8px;margin-right:6px;font-weight:700}
+.gn{display:inline-flex;align-items:center;gap:10px}
+.gf{width:48px;height:auto;border:1px solid #0c0909;flex:none}
+.puppet{border-style:dashed}
+.puppet th{background:var(--red);color:#fff}
+
+.time{list-style:none;padding:0;margin:0;position:relative}
+.time::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:var(--red)}
+.time li{position:relative;padding:0 0 28px 44px}
+.time li:last-child{padding-bottom:0}
+.time li::before{content:"";position:absolute;left:0;top:3px;width:21px;height:21px;border-radius:50%;background:var(--panel);border:4px solid var(--red)}
+.time li:last-child::before{background:var(--red)}
+.time h3{color:var(--redt);margin-bottom:4px}
+.time p{margin:0}
+.contact{background:#0c0909;color:#fff}
+.contact .soft{color:#c9bcbc}
+.contact h2::after{background:var(--gold)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:6px;padding:24px;border:2px solid #3a3030;background:#161010;color:#fff;text-decoration:none;min-height:200px;transition:background .15s,border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{background:var(--red);border-color:var(--red);transform:translateY(-3px);outline:none}
+.card .ic{width:44px;height:44px;margin-bottom:8px}
+.card .k{font-family:"Black Han Sans",sans-serif;font-size:26px;line-height:1.2}
+.card .v{overflow-wrap:anywhere;color:#e3d7d7}
+.card .go{margin-top:auto;font-weight:700;color:var(--gold)}
+a.card:hover .go,a.card:focus-visible .go{color:#fff}
+.card.wide{flex-direction:row;align-items:center;gap:18px;min-height:0;margin-top:16px}
+.card.wide .ic{margin:0;flex:none}
+.card.wide div{display:flex;flex-direction:column}
+.card.wide .go{margin:0 0 0 auto}
+.copy{align-self:flex-start;margin-top:auto;min-height:44px;padding:8px 16px;background:#fff;color:#0c0909;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{background:#000;color:#a99d9d;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.info3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div,.facts div+div{border-right:0;border-bottom:1px solid #2e2626;padding:14px 8px 14px 0}}
+@media(max-width:600px){.card.wide{flex-wrap:wrap}.card.wide .go{margin:0;width:100%}nav a.l{font-size:14px}.logo{width:100%}th{width:6.5em;white-space:normal}th,td{padding:9px 10px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flag{animation:none}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="#top"><img src="emblem.png" width="30" height="30" alt="">hwato모임</a>
+<a class="l" href="#about">소개</a><a class="l" href="#people">운영진</a><a class="l" href="#regions">구성</a><a class="l" href="#history">역사</a><a class="l" href="#contact">링크·연락</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+<div>
+<h1>hwato모임</h1>
+<p class="en">hwato Confederation union</p>
+<div class="motto"><i></i>자유를 위한</div>
+<p class="lead">자유를 이념으로 하는 공동체입니다. 우리의 기본 이념은 <strong>올바른 삶 내에서의 자유</strong>입니다.</p>
+<div class="cta">
+<a class="btn dark" href="https://jwiki.kr/wiki/index.php/Ht%EC%97%B0%EB%B0%A9" target="_blank" rel="noopener">위키 문서</a>
+<a class="btn" href="https://www.youtube.com/channel/UCtmWdrRb67ezUkpI__ZtUSg" target="_blank" rel="noopener">유튜브</a>
+<a class="btn" href="#contact">연락하기</a>
+</div>
+</div>
+<figure class="flag"><img src="flag.webp" width="1200" height="720" alt="hwato모임 모임기: 붉은 바탕에 흰 테두리의 검은 십자, 가운데 흰 원 안의 단풍잎, 왼쪽 위의 금색 독수리"><figcaption><span>모임기</span><span>표어 · 자유를 위한</span></figcaption></figure>
+</div></header>
+
+<div class="strip"><dl class="facts">
+<div><dt>인원</dt><dd>약 50명</dd></div>
+<div><dt>중심지</dt><dd>동경</dd></div>
+<div><dt>가장 큰 지역</dt><dd>대미아경</dd></div>
+<div><dt>운영 이념</dt><dd>lence사상</dd></div>
+<div><dt>구성 모임</dt><dd>4곳</dd></div>
+<div><dt>사용 언어</dt><dd>한국어</dd></div>
+</dl></div>
+
+<section class="band" id="about"><div class="wrap two">
+<div>
+<h2>개요</h2>
+<p><strong>hwato모임</strong>(hwato confederation)은 자유를 이념으로 하는 공동체입니다. lence사상을 운영의 바탕으로 삼고 있으며, 약 50명의 모임원이 함께하고 있습니다.</p>
+<p>영문 명칭은 hwato confederation union이며, 짧게 <strong>ht</strong>라고 부르기도 합니다. ht에서 KFHT를 거쳐 지금의 모임이 되었습니다.</p>
+<div class="quote">올바른 삶 내에서의 자유<small>hwato모임의 기본 이념</small></div>
+<p>모임의 주요 의사결정은 총 책임자(Lp)와 부 책임자(L)를 중심으로 이루어집니다. 모임 규칙은 직위를 계급이 아니라 공동체를 이끄는 역할로 보고, 모든 모임원이 규칙 앞에 평등하다고 정합니다. 경제 체계와 문화, 전통은 지금 함께 만들어 가는 중입니다.</p>
+</div>
+<div>
+<h2>상징</h2>
+<div class="symcard">
+<div class="sym">
+<figure><img src="flag.webp" width="1200" height="720" alt="모임기"><figcaption>모임기</figcaption></figure>
+<figure><img src="emblem.png" width="400" height="400" alt="모임장: 주황색 단풍잎"><figcaption>모임장</figcaption></figure>
+</div>
+<table><tbody>
+<tr><th>표어</th><td>자유를 위한</td></tr>
+<tr><th>모임 노래</th><td>미정</td></tr>
+<tr><th>상징 꽃</th><td>국화</td></tr>
+<tr><th>상징 나무</th><td>단풍</td></tr>
+<tr><th>사상</th><td>자유</td></tr>
+<tr><th>대표 정당</th><td>ht자유당</td></tr>
+<tr><th>연호</th><td>서력기원, lence력</td></tr>
+<tr><th>코드</th><td>82</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="people"><div class="wrap">
+<h2>운영진</h2>
+<p>총 책임자(Lp)와 부 책임자(L)가 모임을 대표하고, 보고 승인과 대외 관계, 모임의 안전을 책임집니다. 운영 규칙은 Lp와 L이 함께 정합니다.</p>
+<ul class="people">
+<li class="top"><img class="av" src="p-iji.webp" width="160" height="160" alt="이지 프로필"><div><strong>이지 <span class="tag">Lp</span></strong><small>총 책임자</small></div></li>
+<li><img class="av" src="p-gangchi.webp" width="160" height="160" alt="강도현 프로필"><div><strong>강도현 <span class="tag l">L</span></strong><small>부 책임자 · 별명 강치</small></div></li>
+<li><img class="av" src="p-yusoyul.webp" width="160" height="160" alt="유소율 프로필"><div><strong>유소율 <span class="tag l">L</span></strong><small>부 책임자</small></div></li>
+<li><span class="av">율</span><div><strong>율고</strong><small>경기 ht 공통회</small></div></li>
+<li><span class="av">유</span><div><strong>유도현 <span class="tag l">L</span></strong><small>부 책임자</small></div></li>
+<li><img class="av" src="p-yuilhan.webp" width="160" height="160" alt="유일한 프로필"><div><strong>유일한</strong><small>초대 Lp · 모임 창립자</small></div></li>
+</ul>
+<div class="info3">
+<div><h3>부서</h3><div class="chips"><span>암살팀</span><span>ht개발팀</span><span>ht행정부</span></div><p class="soft" style="margin-top:10px">부서는 언제든 새로 만들 수 있고, 서로의 특색을 존중합니다.</p></div>
+<div><h3>총 책임자 선출</h3><p>익명 투표로 뽑고, 가장 많은 표를 얻은 후보가 당선됩니다. 누구나 후보가 될 수 있고, 동표가 나오면 다시 투표합니다.</p></div>
+<div><h3>관리자 임명</h3><p>총 책임자가 지정한 뒤, 투표에서 50% 이상의 동의를 얻으면 직위를 맡습니다.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="regions"><div class="wrap">
+<h2>구성</h2>
+<p>hwato모임은 네 개의 구성 모임으로 이루어져 있습니다. 경성 ht 공통회 안에 남경성 ht 공통회와 한경 ht 공통회가 속해 있고, 여기에 통영 ht 공통회, 경기 ht 공통회, ht령 두산이 더해집니다. 활동 지역은 꾸준히 넓어지고 있으며, 특히 서울에서 확장이 활발합니다.</p>
+<div class="two" style="margin-top:28px;align-items:start">
+<div class="regtab">
+<table><thead><tr><th>구성 모임</th><th class="c">중심지</th></tr></thead><tbody>
+<tr><td><span class="gn"><img class="gf" src="g1.webp" width="48" height="29" alt="경성 ht 공통회 공통회기" loading="lazy"><b>경성 ht 공통회</b></span></td><td class="c"><span class="hl">동경</span> 모임 전체의 중심지</td></tr>
+<tr class="sub"><td><span class="gn"><img class="gf" src="g3.webp" width="48" height="29" alt="남경성 ht 공통회 공통회기" loading="lazy">남경성 ht 공통회</span></td><td class="c">장키</td></tr>
+<tr class="sub"><td><span class="gn"><img class="gf" src="g4.webp" width="48" height="29" alt="한경 ht 공통회 공통회기" loading="lazy">한경 ht 공통회</span></td><td class="c">난칭 (레닌그라드)</td></tr>
+<tr><td><span class="gn"><img class="gf" src="g2.webp" width="48" height="29" alt="통영 ht 공통회 공통회기" loading="lazy"><b>통영 ht 공통회</b></span></td><td class="c">죽림</td></tr>
+<tr><td><span class="gn"><img class="gf" src="g6.webp" width="48" height="29" alt="경기 ht 공통회 공통회기" loading="lazy"><b>경기 ht 공통회</b></span></td><td class="c">미정</td></tr>
+<tr><td><span class="gn"><img class="gf" src="g5.webp" width="48" height="29" alt="ht령 두산 공통회기" loading="lazy"><b>ht령 두산</b></span></td><td class="c">대미아경</td></tr>
+</tbody></table>
+</div>
+<div>
+<div class="regtab puppet">
+<table><thead><tr><th colspan="2">괴뢰모임</th></tr></thead><tbody>
+<tr><td><span class="gn"><img class="gf" src="g7.webp" width="48" height="29" alt="북경괴모임 모임기" loading="lazy"><b>북경괴모임</b></span></td><td class="c">중심지 북경</td></tr>
+<tr><td>인원</td><td class="c">3명 (실질적으로는 1명)</td></tr>
+</tbody></table>
+</div>
+<p class="soft" style="margin-top:14px">괴뢰모임은 hwato모임에 속해 있지만 독립된 형태를 유지하는 모임입니다. 바르샤바 조약기구 안의 폴란드와 비슷한 위치입니다.</p>
+<p class="soft">이웃 모임: 괴국, 게르, 공산주의 군벌국</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="history"><div class="wrap two">
+<div>
+<h2>역사</h2>
+<p>자유를 원한 네 명에서 시작해 지금의 약 50명이 되기까지의 큰 흐름입니다. 자세한 내용은 위키의 역사 문서에 있습니다.</p>
+<p style="margin-top:20px"><a class="btn dark" href="https://jwiki.kr/wiki/index.php/Ht%EC%97%B0%EB%B0%A9" target="_blank" rel="noopener">위키에서 더 보기</a></p>
+</div>
+<ol class="time">
+<li><h3>모임의 시작</h3><p>자유를 원한 4명이 모임을 만들면서 시작되었습니다.</p></li>
+<li><h3>제1계획</h3><p>반발을 행동으로 보여주려는 계획과 함께 화투 문화가 발전했고, 결국 탄압에서 일부 벗어나는 데 성공했습니다.</p></li>
+<li><h3>제1차 한경전</h3><p>9.16사변을 기점으로 10월 23일에 일어났습니다. 위키의 난칭공방전 문서에 자세히 나와 있습니다.</p></li>
+<li><h3>한경분리조약</h3><p>7.21 사변으로 반발이 있었으나 끝내 한경이 분리되었습니다.</p></li>
+<li><h3>현재</h3><p>약 50명의 모임원이 Lp와 L을 중심으로 활동하고 있습니다.</p></li>
+</ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<h2>링크와 연락처</h2>
+<p class="soft">자세한 기록은 위키에서, 소식은 유튜브에서 볼 수 있습니다.</p>
+<div class="links">
+<a class="card" href="https://jwiki.kr/wiki/index.php/Ht%EC%97%B0%EB%B0%A9" target="_blank" rel="noopener">
+<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="5" width="30" height="34" fill="none" stroke="#f2b01e" stroke-width="3"/><path d="M13 14h18M13 21h18M13 28h11" stroke="#fff" stroke-width="3"/></svg>
+<span class="k">제이위키</span><span class="v">헌법, 역사, 인물까지 전체 문서</span><span class="go">위키로 이동 →</span></a>
+<a class="card" href="https://www.youtube.com/channel/UCtmWdrRb67ezUkpI__ZtUSg" target="_blank" rel="noopener">
+<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="26" rx="7" fill="none" stroke="#f2b01e" stroke-width="3"/><path d="M18 16v12l10-6z" fill="#fff"/></svg>
+<span class="k">유튜브</span><span class="v">hwato모임 채널</span><span class="go">채널로 이동 →</span></a>
+<div class="card">
+<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="10" width="34" height="24" fill="none" stroke="#f2b01e" stroke-width="3"/><path d="M6 11l16 13 16-13" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<span class="k">이메일</span><span class="v" id="mail">ht.kfht.union@gmail.com</span><button class="copy" id="copy" type="button">주소 복사</button></div>
+</div>
+<a class="card wide" href="https://drive.google.com/drive/folders/1qHtVvDX1m0TfWql_uE7CmJLwdMudAhhZ" target="_blank" rel="noopener">
+<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="8" width="34" height="28" fill="none" stroke="#f2b01e" stroke-width="3"/><circle cx="15" cy="17" r="3.5" fill="#fff"/><path d="M8 33l10-10 7 7 5-5 8 8" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<div><span class="k">유일한 짤모음</span><span class="v">구글 드라이브 폴더</span></div><span class="go">폴더 열기 →</span></a>
+</div></section>
+
+<footer><div class="wrap">
+<b>hwato모임</b>
+<span>자유를 위한 · 내용 출처: 제이위키</span>
+</div></footer>
+
+<script>
+{
+const btn=document.getElementById('copy'),mail=document.getElementById('mail');
+btn.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(mail.textContent);btn.textContent='복사됨';}
+catch(e){const r=document.createRange();r.selectNodeContents(mail);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='주소를 선택했어요';}
+setTimeout(()=>{btn.textContent='주소 복사'},2000);
+});
+}
+</script>
+</body>
+</html>
