@@ -169,3 +169,6 @@ a.dept:hover,a.dept:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 
 .applyform .msg.ok{color:#1b7a3a}
 .applyform .msg.bad{color:var(--redt)}
 .btn:disabled{opacity:.6;cursor:wait}
+.applybox{margin-top:18px;border:2px solid var(--ink);background:var(--bg);padding:16px}
+.applybox iframe{display:block;width:100%;height:760px;border:0;background:#fff}
+.applybox .small{font-size:14px;margin:10px 0 0}

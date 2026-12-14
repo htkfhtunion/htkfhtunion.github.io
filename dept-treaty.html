@@ -29,35 +29,22 @@
 <h2>소개</h2>
 <p>모임의 신뢰와 안전을 위해 창설된 부서입니다.</p>
 <h3 style="margin-top:26px">가입 방법</h3>
-<p>자원하는 희망자 가운데 몇 가지 사항을 고려하여 받습니다. 오른쪽 신청 칸에서 이름과 연락처를 남기면 운영진이 확인한 뒤 연락드립니다.</p>
+<p>자원하는 희망자 가운데 몇 가지 사항을 고려하여 받습니다. 신청하기를 눌러 이름과 연락처를 남기면 운영진이 확인한 뒤 연락드립니다.</p>
 </div>
 <div>
 <h2>신청</h2>
 <button class="btn dark" type="button" id="applyBtn" aria-expanded="false" aria-controls="applyForm">hwato 조약부 신청하기</button>
-<form class="applyform" id="applyForm" action="https://formsubmit.co/ht.kfht.union@gmail.com" method="POST" accept-charset="UTF-8" hidden>
-<input type="hidden" name="_next" value="https://htkfhtunion.github.io/thanks.html">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_subject" value="[hwato 조약부] 가입 신청">
-<input type="hidden" name="부서" value="hwato 조약부">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-<label for="f-name">이름</label>
-<input id="f-name" name="이름" type="text" required maxlength="40" autocomplete="name">
-<label for="f-contact">연락처 <small>(전화번호, 이메일, 카톡 아이디 등)</small></label>
-<input id="f-contact" name="연락처" type="text" required maxlength="100">
-<label for="f-msg">하고 싶은 말 <small>(선택)</small></label>
-<textarea id="f-msg" name="하고 싶은 말" rows="3" maxlength="500"></textarea>
-<p class="soft small">적어 주신 이름과 연락처는 가입 확인을 위해 운영진 이메일로만 전달됩니다.</p>
-<button class="btn dark" type="submit" id="sendBtn">신청 보내기</button>
-<p class="msg" id="applyMsg" role="status"></p>
-</form>
+<div class="applybox" id="applyForm" hidden>
+<p class="soft">아래 신청서에서 <b>신청 부서</b>를 고르고 이름과 연락처를 적어 주세요.</p>
+<iframe src="about:blank" data-src="https://form.jotform.com/263473793307061" title="hwato모임 부서 가입 신청서" loading="lazy"></iframe>
+<p class="small"><a href="https://form.jotform.com/263473793307061" target="_blank" rel="noopener">신청서가 안 보이면 새 창에서 열기 →</a></p>
+</div>
 </div>
 </div></section>
 <script>
 {
-const b=document.getElementById('applyBtn'),f=document.getElementById('applyForm'),m=document.getElementById('applyMsg'),s=document.getElementById('sendBtn');
-b.addEventListener('click',()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)document.getElementById('f-name').focus();});
-f.addEventListener('submit',()=>{s.disabled=true;m.className='msg';m.textContent='보내는 중...';});
+const b=document.getElementById('applyBtn'),box=document.getElementById('applyForm'),fr=box.querySelector('iframe');
+b.addEventListener('click',()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden&&fr.getAttribute('src')==='about:blank')fr.src=fr.dataset.src;});
 }
 </script>
 
