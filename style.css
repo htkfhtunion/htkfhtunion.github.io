@@ -155,3 +155,17 @@ footer b{color:#fff;font-family:"Black Han Sans",sans-serif;font-weight:400;font
 .dept .join{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--soft)}
 .dept .join b{color:var(--ink);margin-right:8px}
 @media(max-width:760px){.depts,.info2{grid-template-columns:minmax(0,1fr)}}
+a.dept{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.dept:hover,a.dept:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red);outline:none}
+.dept .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--redt)}
+.applyform{margin-top:18px;padding:20px;border:2px solid var(--ink);background:var(--bg);display:flex;flex-direction:column;gap:6px;max-width:460px}
+.applyform label{font-weight:700;margin-top:8px}
+.applyform label small{font-weight:400;color:var(--soft)}
+.applyform input,.applyform textarea{min-height:46px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:16px "Noto Sans KR",sans-serif}
+.applyform input:focus-visible,.applyform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.applyform .small{font-size:14px;margin:8px 0 4px}
+.applyform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.applyform .msg{margin:8px 0 0;font-weight:700;min-height:1.4em}
+.applyform .msg.ok{color:#1b7a3a}
+.applyform .msg.bad{color:var(--redt)}
+.btn:disabled{opacity:.6;cursor:wait}

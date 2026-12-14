@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hwato 개발부 · hwato모임</title>
+<meta name="claude:search" content="hwato모임 hwato 개발부 소개와 가입 신청 페이지. 이름과 연락처를 적어 신청하면 운영진 이메일로 전달된다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="index.html"><img src="emblem.png" width="30" height="30" alt="">hwato모임</a>
+<a class="l" href="index.html#about">소개</a><a class="l" href="index.html#people">운영진</a><a class="l" href="index.html#departments">부서</a><a class="l" href="index.html#regions">구성</a><a class="l" href="history.html">역사</a><a class="l" href="index.html#days">연혁</a><a class="l" href="index.html#terms">용어</a><a class="l" href="index.html#contact">링크·연락</a>
+</div></nav>
+
+<header class="hero band sub-hero"><div class="wrap">
+<div>
+<a class="crumb" href="index.html#departments">← 부서로</a>
+<h1>hwato 개발부</h1>
+<p class="lead">발명품을 제조하거나, 수학과 과학을 집중적으로 탐구하는 부서입니다.</p>
+</div>
+<figure class="flag"><img src="flag.webp" width="1200" height="720" alt="hwato모임 모임기"></figure>
+</div></header>
+
+<section class="band"><div class="wrap two" style="align-items:start">
+<div>
+<h2>소개</h2>
+<p>발명품을 제조하거나, 수학과 과학을 집중적으로 탐구하는 부서입니다.</p>
+<h3 style="margin-top:26px">가입 방법</h3>
+<p>자원하는 희망자 가운데 몇 가지 사항을 고려하여 받습니다. 오른쪽 신청 칸에서 이름과 연락처를 남기면 운영진이 확인한 뒤 연락드립니다.</p>
+</div>
+<div>
+<h2>신청</h2>
+<button class="btn dark" type="button" id="applyBtn" aria-expanded="false" aria-controls="applyForm">hwato 개발부 신청하기</button>
+<form class="applyform" id="applyForm" hidden>
+<input type="hidden" name="_subject" value="[hwato 개발부] 가입 신청">
+<input type="hidden" name="부서" value="hwato 개발부">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<label for="f-name">이름</label>
+<input id="f-name" name="이름" type="text" required maxlength="40" autocomplete="name">
+<label for="f-contact">연락처 <small>(전화번호, 이메일, 카톡 아이디 등)</small></label>
+<input id="f-contact" name="연락처" type="text" required maxlength="100">
+<label for="f-msg">하고 싶은 말 <small>(선택)</small></label>
+<textarea id="f-msg" name="하고 싶은 말" rows="3" maxlength="500"></textarea>
+<p class="soft small">적어 주신 이름과 연락처는 가입 확인을 위해 운영진 이메일로만 전달됩니다.</p>
+<button class="btn dark" type="submit" id="sendBtn">신청 보내기</button>
+<p class="msg" id="applyMsg" role="status"></p>
+</form>
+</div>
+</div></section>
+<script>
+{
+const b=document.getElementById('applyBtn'),f=document.getElementById('applyForm'),m=document.getElementById('applyMsg'),s=document.getElementById('sendBtn');
+b.addEventListener('click',()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)document.getElementById('f-name').focus();});
+f.addEventListener('submit',async e=>{
+e.preventDefault();m.className='msg';m.textContent='보내는 중...';s.disabled=true;
+try{
+const r=await fetch('https://formsubmit.co/ajax/ht.kfht.union@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&String(j.success)==='true'){f.reset();m.className='msg ok';m.textContent='신청이 접수되었습니다. 운영진이 확인한 뒤 연락드릴게요.';}
+else throw new Error(j.message||r.status);
+}catch(err){m.className='msg bad';m.textContent='보내지 못했어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.';}
+s.disabled=false;
+});
+}
+</script>
+
+<footer><div class="wrap">
+<b>hwato모임</b>
+<span>자유를 위한</span>
+</div></footer>
+<script src="fireworks.js" defer></script>
+</body>
+</html>
