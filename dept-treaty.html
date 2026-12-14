@@ -34,7 +34,9 @@
 <div>
 <h2>신청</h2>
 <button class="btn dark" type="button" id="applyBtn" aria-expanded="false" aria-controls="applyForm">hwato 조약부 신청하기</button>
-<form class="applyform" id="applyForm" hidden>
+<form class="applyform" id="applyForm" action="https://formsubmit.co/ht.kfht.union@gmail.com" method="POST" accept-charset="UTF-8" hidden>
+<input type="hidden" name="_next" value="https://htkfhtunion.github.io/thanks.html">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_subject" value="[hwato 조약부] 가입 신청">
 <input type="hidden" name="부서" value="hwato 조약부">
 <input type="hidden" name="_template" value="table">
@@ -55,19 +57,7 @@
 {
 const b=document.getElementById('applyBtn'),f=document.getElementById('applyForm'),m=document.getElementById('applyMsg'),s=document.getElementById('sendBtn');
 b.addEventListener('click',()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)document.getElementById('f-name').focus();});
-f.addEventListener('submit',async e=>{
-e.preventDefault();m.className='msg';m.textContent='보내는 중...';s.disabled=true;
-const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
-const data=Object.fromEntries(new FormData(f));
-try{
-const r=await fetch('https://formsubmit.co/ajax/ht.kfht.union@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
-const j=await r.json().catch(()=>({}));
-if(r.ok&&String(j.success)==='true'){f.reset();m.className='msg ok';m.textContent='신청이 접수되었습니다. 운영진이 확인한 뒤 연락드릴게요.';}
-else if(/activat/i.test(j.message||'')){m.className='msg bad';m.textContent='신청 받기가 아직 준비 중이에요. 잠시 뒤 다시 시도해 주세요.';}
-else throw new Error(j.message||r.status);
-}catch(err){m.className='msg bad';m.textContent=err.name==='AbortError'?'응답이 너무 늦어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.':'보내지 못했어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.';}
-finally{clearTimeout(t);s.disabled=false;}
-});
+f.addEventListener('submit',()=>{s.disabled=true;m.className='msg';m.textContent='보내는 중...';});
 }
 </script>
 
