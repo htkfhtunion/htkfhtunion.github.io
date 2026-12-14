@@ -57,13 +57,16 @@ const b=document.getElementById('applyBtn'),f=document.getElementById('applyForm
 b.addEventListener('click',()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)document.getElementById('f-name').focus();});
 f.addEventListener('submit',async e=>{
 e.preventDefault();m.className='msg';m.textContent='보내는 중...';s.disabled=true;
+const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+const data=Object.fromEntries(new FormData(f));
 try{
-const r=await fetch('https://formsubmit.co/ajax/ht.kfht.union@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+const r=await fetch('https://formsubmit.co/ajax/ht.kfht.union@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
 const j=await r.json().catch(()=>({}));
 if(r.ok&&String(j.success)==='true'){f.reset();m.className='msg ok';m.textContent='신청이 접수되었습니다. 운영진이 확인한 뒤 연락드릴게요.';}
+else if(/activat/i.test(j.message||'')){m.className='msg bad';m.textContent='신청 받기가 아직 준비 중이에요. 잠시 뒤 다시 시도해 주세요.';}
 else throw new Error(j.message||r.status);
-}catch(err){m.className='msg bad';m.textContent='보내지 못했어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.';}
-s.disabled=false;
+}catch(err){m.className='msg bad';m.textContent=err.name==='AbortError'?'응답이 너무 늦어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.':'보내지 못했어요. 잠시 뒤 다시 시도하거나 ht.kfht.union@gmail.com 으로 직접 보내 주세요.';}
+finally{clearTimeout(t);s.disabled=false;}
 });
 }
 </script>
