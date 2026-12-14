@@ -148,3 +148,10 @@ footer b{color:#fff;font-family:"Black Han Sans",sans-serif;font-weight:400;font
 .bcform input{flex:1;min-height:48px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 20px "Noto Sans KR",sans-serif;letter-spacing:.2em}
 .bcform input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .bcform .err{margin:8px 0 0;color:var(--redt);font-weight:700;min-height:1.2em}
+.info2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.dept{border:2px solid var(--ink);border-top:8px solid var(--red);padding:22px 24px;background:var(--bg)}
+.dept h3{font-size:26px}
+.dept .join{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--soft)}
+.dept .join b{color:var(--ink);margin-right:8px}
+@media(max-width:760px){.depts,.info2{grid-template-columns:minmax(0,1fr)}}
