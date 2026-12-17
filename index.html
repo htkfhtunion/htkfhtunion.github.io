@@ -126,10 +126,11 @@
 <p>자유를 원한 네 명에서 시작해 지금의 약 50명이 되기까지의 큰 흐름입니다. 모든 사건과 기념일은 역사 페이지에서 볼 수 있습니다.</p>
 <div class="cta" style="margin-top:20px">
 <a class="btn dark" href="history.html">AD 역사</a>
-<button class="btn" type="button" id="bcBtn" aria-expanded="false" aria-controls="bcForm">BC 역사 🔒</button>
+<a class="btn" href="bc-eeed1d150195fa66.html">BC 역사</a>
+<button class="btn" type="button" id="bcBtn" aria-expanded="false" aria-controls="bcForm">DX 역사 🔒</button>
 </div>
 <form class="bcform" id="bcForm" hidden>
-<label for="bcPw">BC 역사는 비밀번호를 입력해야 볼 수 있습니다.</label>
+<label for="bcPw">DX 역사는 비밀번호를 입력해야 볼 수 있습니다.</label>
 <div class="row"><input id="bcPw" type="password" inputmode="numeric" autocomplete="off" required><button class="btn dark" type="submit">들어가기</button></div>
 <p class="err" id="bcErr" role="alert"></p>
 </form>
@@ -211,9 +212,9 @@ const b=document.getElementById('bcBtn'),f=document.getElementById('bcForm'),pw=
 b.addEventListener('click',()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)pw.focus();});
 f.addEventListener('submit',async e=>{
 e.preventDefault();err.textContent='';
-const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hwato-bc:'+pw.value.trim()));
+const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hwato-dx:'+pw.value.trim()));
 const h=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
-const url='bc-'+h+'.html';
+const url='dx-'+h+'.html';
 try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});if(r.ok){location.href=url;return;}}catch(_){}
 err.textContent='비밀번호가 맞지 않습니다.';pw.select();
 });
