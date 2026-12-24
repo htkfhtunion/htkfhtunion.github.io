@@ -175,3 +175,16 @@ a.dept:hover,a.dept:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 
 .preface{border-left:6px solid var(--red);background:var(--panel);padding:20px 24px;margin-bottom:44px;font-size:18px;font-weight:500}
 .preface p{margin:0 0 6px}
 .preface .by{margin:12px 0 0;font-weight:700;color:var(--redt)}
+.doc{max-width:760px;margin-top:20px;border-top:2px solid var(--ink)}
+.doc details{border-bottom:2px solid var(--ink)}
+.doc summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;cursor:pointer;list-style:none;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:clamp(23px,3vw,28px);line-height:1.2}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"펼치기";flex:none;font:700 14px "Noto Sans KR",sans-serif;color:var(--redt)}
+.doc details[open]>summary::after{content:"접기"}
+.doc summary:hover{color:var(--redt)}
+.doc summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.doc .body{padding:4px 4px 28px}
+.doc h3{margin:26px 0 8px;font-size:18px;color:var(--redt)}
+.doc .body>h3:first-child{margin-top:0}
+.doc .body p{max-width:none;margin:0 0 8px;text-indent:1em;line-height:1.85}
+.doc .body .aside{text-indent:0;font-size:14px;color:var(--soft)}
